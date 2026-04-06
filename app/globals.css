@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* IBM iSeries Terminal Theme - Green on Black */
+:root {
+  --background: oklch(0.08 0.01 145);
+  --foreground: oklch(0.85 0.18 145);
+  --card: oklch(0.1 0.01 145);
+  --card-foreground: oklch(0.85 0.18 145);
+  --popover: oklch(0.1 0.01 145);
+  --popover-foreground: oklch(0.85 0.18 145);
+  --primary: oklch(0.75 0.22 145);
+  --primary-foreground: oklch(0.08 0.01 145);
+  --secondary: oklch(0.15 0.02 145);
+  --secondary-foreground: oklch(0.75 0.18 145);
+  --muted: oklch(0.15 0.02 145);
+  --muted-foreground: oklch(0.55 0.12 145);
+  --accent: oklch(0.65 0.20 145);
+  --accent-foreground: oklch(0.08 0.01 145);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.30 0.08 145);
+  --input: oklch(0.15 0.02 145);
+  --ring: oklch(0.75 0.22 145);
+  --chart-1: oklch(0.75 0.22 145);
+  --chart-2: oklch(0.65 0.18 145);
+  --chart-3: oklch(0.55 0.15 145);
+  --chart-4: oklch(0.45 0.12 145);
+  --chart-5: oklch(0.35 0.08 145);
+  --radius: 0.5rem;
+  --terminal-glow: oklch(0.75 0.22 145);
+  --terminal-dim: oklch(0.45 0.10 145);
+}
+
+.dark {
+  --background: oklch(0.08 0.01 145);
+  --foreground: oklch(0.85 0.18 145);
+  --card: oklch(0.1 0.01 145);
+  --card-foreground: oklch(0.85 0.18 145);
+  --popover: oklch(0.1 0.01 145);
+  --popover-foreground: oklch(0.85 0.18 145);
+  --primary: oklch(0.75 0.22 145);
+  --primary-foreground: oklch(0.08 0.01 145);
+  --secondary: oklch(0.15 0.02 145);
+  --secondary-foreground: oklch(0.75 0.18 145);
+  --muted: oklch(0.15 0.02 145);
+  --muted-foreground: oklch(0.55 0.12 145);
+  --accent: oklch(0.65 0.20 145);
+  --accent-foreground: oklch(0.08 0.01 145);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.30 0.08 145);
+  --input: oklch(0.15 0.02 145);
+  --ring: oklch(0.75 0.22 145);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-terminal-glow: var(--terminal-glow);
+  --color-terminal-dim: var(--terminal-dim);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Terminal Glow Effects */
+.glow {
+  text-shadow: 
+    0 0 5px var(--terminal-glow),
+    0 0 10px var(--terminal-glow),
+    0 0 20px var(--terminal-glow);
+}
+
+.glow-subtle {
+  text-shadow: 
+    0 0 3px var(--terminal-glow),
+    0 0 6px var(--terminal-glow);
+}
+
+.box-glow {
+  box-shadow: 
+    0 0 5px var(--terminal-glow),
+    0 0 10px var(--terminal-glow),
+    inset 0 0 5px rgba(0, 255, 65, 0.1);
+}
+
+/* Scanline Effect */
+.scanlines::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Typing Cursor */
+.cursor-blink::after {
+  content: "_";
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Glitch Effect */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.glitch:hover {
+  animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+/* Matrix Rain Background */
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Flicker Animation */
+@keyframes flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.4;
+  }
+}
+
+.flicker {
+  animation: flicker 3s linear infinite;
+}
+
+/* Terminal Border */
+.terminal-border {
+  border: 1px solid var(--terminal-glow);
+  position: relative;
+}
+
+.terminal-border::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid var(--terminal-dim);
+  pointer-events: none;
+}
